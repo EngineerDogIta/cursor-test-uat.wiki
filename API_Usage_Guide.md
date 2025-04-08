@@ -35,7 +35,7 @@ graph TD
         direction TB
         C{Status == COMPLETED?};
         A -->|Check| C;
-        C -- No -->|Wait & Retry| A;
+        C -- No -->|"Wait & Retry"| A;
     end
     C -- Yes --> D[Get Results/Logs];
     A -->|"5. GET /jobs/{jobId}/test-result (with X-API-Key)"| B;
