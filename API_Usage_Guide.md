@@ -27,10 +27,10 @@ The API is asynchronous. You start a job, receive a job ID, and then poll for th
 
 ```mermaid
 graph TD
-    A[Client] -->|1. POST /generate (with payload & X-API-Key)| B(API);
-    B -->|2. Returns {jobId}| A;
-    A -->|3. GET /jobs/{jobId}/status (with X-API-Key)| B;
-    B -->|4. Returns Status (PENDING/IN_PROGRESS)| A;
+    A[Client] -->|"1. POST /generate (with payload & X-API-Key)"| B(API);
+    B -->|"2. Returns {jobId}"| A;
+    A -->|"3. GET /jobs/{jobId}/status (with X-API-Key)"| B;
+    B -->|"4. Returns Status (PENDING/IN_PROGRESS)"| A;
     subgraph Polling Loop
         direction TB
         C{Status == COMPLETED?};
@@ -38,12 +38,12 @@ graph TD
         C -- No -->|Wait & Retry| A;
     end
     C -- Yes --> D[Get Results/Logs];
-    A -->|5. GET /jobs/{jobId}/test-result (with X-API-Key)| B;
-    B -->|6. Returns Test Result| A;
-    A -->|7. GET /jobs/{jobId}/logs (with X-API-Key)| B;
-    B -->|8. Returns Logs| A;
-    A -->|9. DELETE /jobs/{jobId} (with X-API-Key)| B;
-    B -->|10. Returns 204 No Content| A;
+    A -->|"5. GET /jobs/{jobId}/test-result (with X-API-Key)"| B;
+    B -->|"6. Returns Test Result"| A;
+    A -->|"7. GET /jobs/{jobId}/logs (with X-API-Key)"| B;
+    B -->|"8. Returns Logs"| A;
+    A -->|"9. DELETE /jobs/{jobId} (with X-API-Key)"| B;
+    B -->|"10. Returns 204 No Content"| A;
 
     style Polling Loop fill:#f9f,stroke:#333,stroke-width:2px
 ```
