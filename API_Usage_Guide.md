@@ -26,7 +26,7 @@ Replace `YOUR_API_KEY` with the actual security key configured in the applicatio
 The API is asynchronous. You start a job, receive a job ID, and then poll for the status and results using that ID.
 
 ```mermaid
-graph TD
+graph LR
     A[Client] -->|"1 POST /generate<br>(with payload & X-API-Key)"| B(API);
     B -->|"2 Returns {jobId}"| A;
     A -->|"3 GET /jobs/{jobId}/status<br>(with X-API-Key)"| B;
