@@ -26,26 +26,15 @@ Replace `YOUR_API_KEY` with the actual security key configured in the applicatio
 The API is asynchronous. You start a job, receive a job ID, and then poll for the status and results using that ID.
 
 ```mermaid
-graph LR
-    A[Client] -->|"1 POST /generate<br>(with payload & X-API-Key)"| B(API);
-    B -->|"2 Returns {jobId}"| A;
-    A -->|"3 GET /jobs/{jobId}/status<br>(with X-API-Key)"| B;
-    B -->|"4 Returns Status<br>(PENDING/IN_PROGRESS)"| A;
-    subgraph Polling Loop
-        direction TB
-        C{Status == COMPLETED?};
-        A -->|Check| C;
-        C -- "No: Wait & Retry" --> A;
-    end
-    C -- Yes --> D[Get Results/Logs];
-    A -->|"5 GET /jobs/{jobId}/test-result<br>(with X-API-Key)"| B;
-    B -->|"6 Returns Test Result"| A;
-    A -->|"7 GET /jobs/{jobId}/logs<br>(with X-API-Key)"| B;
-    B -->|"8 Returns Logs"| A;
-    A -->|"9 DELETE /jobs/{jobId}<br>(with X-API-Key)"| B;
-    B -->|"10 Returns<br>204 No Content"| A;
-
-    style Polling Loop fill:#f9f,stroke:#333,stroke-width:2px
+flowchart TD
+    A["Start Test Generation\n/generate (POST)"] --> B["Receive jobId"]
+    B --> C["Poll Job Status\n/jobs/{jobId}/status (GET)"]
+    C --> D{"Status?"}
+    D -->|"COMPLETED"| E["Retrieve Test Result\n/jobs/{jobId}/test-result (GET)"]
+    D -->|"FAILED"| F["Retrieve Logs\n/jobs/{jobId}/logs (GET)"]
+    D -->|"IN_PROGRESS or PENDING"| C
+    E --> G["Optionally Delete Job\n/jobs/{jobId} (DELETE)"]
+    F --> G
 ```
 
 *Diagram generated using Mermaid.* [[Source: Mermaid Flowchart Syntax](https://mermaid.js.org/syntax/flowchart.html)] [[Source: GitHub Mermaid Integration](https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/)]
